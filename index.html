@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>James — Command Center</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #111c2e;
+            --line: #26364d;
+            --text: #edf3fb;
+            --muted: #91a2b8;
+            --blue: #78a9ff;
+            --cyan: #6dd6d1;
+            font-family: Inter, system-ui, sans-serif;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(900px 500px at 80% -10%, #1c3555 0%, transparent 60%), var(--bg);
+            color: var(--text);
+            min-height: 100vh
+        }
+
+        .app {
+            max-width: 1440px;
+            margin: auto;
+            padding: 28px 30px 50px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 750;
+            margin-top: 5px
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .topright {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            background: #122039;
+            padding: 9px 13px;
+            border-radius: 999px;
+            color: #c8d5e6;
+            font-size: 12px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 22px
+        }
+
+        .side,
+        .panel {
+            background: rgba(17, 28, 46, .88);
+            border: 1px solid var(--line);
+            border-radius: 17px
+        }
+
+        .side {
+            padding: 16px;
+            height: max-content;
+            position: sticky;
+            top: 16px
+        }
+
+        .side h3 {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin: 8px 10px 12px
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            color: #b7c5d8;
+            font-size: 13px;
+            margin: 3px 0;
+            cursor: pointer
+        }
+
+        .nav.active,
+        .nav:hover {
+            background: #203653;
+            color: white
+        }
+
+        .nav b {
+            font-size: 15px;
+            width: 18px;
+            text-align: center
+        }
+
+        .side-note {
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+            padding: 16px 9px 4px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6
+        }
+
+        .main {
+            min-width: 0
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin: 2px 0 20px;
+            gap: 15px
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin: 0 0 5px
+        }
+
+        .welcome p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .btn {
+            border: 1px solid #36577e;
+            background: #24456c;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 650;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        .btn.secondary {
+            background: #17263b;
+            border-color: var(--line);
+            color: #cbd8e8
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 16px
+        }
+
+        .stat {
+            padding: 16px 17px
+        }
+
+        .stat label {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 8px
+        }
+
+        .stat small {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(270px, .85fr);
+            gap: 15px
+        }
+
+        .panel {
+            padding: 18px;
+            margin-bottom: 15px
+        }
+
+        .panelhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .panelhead h2 {
+            font-size: 14px;
+            margin: 0
+        }
+
+        .sub {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .priority {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px 0;
+            border-top: 1px solid #233249
+        }
+
+        .num {
+            width: 25px;
+            height: 25px;
+            border-radius: 8px;
+            background: #203653;
+            color: var(--blue);
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .priority input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: 0;
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            outline: none
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            border-top: 1px solid #233249;
+            font-size: 12px
+        }
+
+        .task input[type=checkbox] {
+            accent-color: #6ea5ff;
+            width: 15px;
+            height: 15px
+        }
+
+        .task .taskname {
+            flex: 1
+        }
+
+        .task.done .taskname {
+            text-decoration: line-through;
+            color: #71849b
+        }
+
+        .task button {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 4px 7px;
+            border-radius: 6px;
+            background: #253b55;
+            color: #b7d1f4;
+            white-space: nowrap
+        }
+
+        .tag.high {
+            background: #4a3036;
+            color: #ffb2b2
+        }
+
+        .tag.medium {
+            background: #4b412c;
+            color: #f2d38f
+        }
+
+        .project {
+            padding: 12px;
+            border: 1px solid #26364d;
+            border-radius: 11px;
+            margin: 9px 0;
+            background: #121f32
+        }
+
+        .projecttop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 650
+        }
+
+        .project p {
+            margin: 6px 0 10px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .bar {
+            height: 5px;
+            background: #26364d;
+            border-radius: 9px;
+            overflow: hidden
+        }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            border-radius: 9px
+        }
+
+        .quick {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px
+        }
+
+        .quick button {
+            background: #17263b;
+            border: 1px solid var(--line);
+            color: #cbd8e8;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: left;
+            font-size: 11px;
+            cursor: pointer
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px 0
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            color: #657990;
+            font-size: 10px;
+            padding: 6px 3px
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: #030914c9;
+            display: none;
+            place-items: center;
+            padding: 20px;
+            z-index: 5
+        }
+
+        .modal.show {
+            display: grid
+        }
+
+        .dialog {
+            width: min(430px, 100%);
+            background: #142238;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px
+        }
+
+        .dialog h3 {
+            margin: 0 0 15px
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .field label {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .field input,
+        .field select {
+            background: #0c1728;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--text);
+            padding: 10px;
+            font: inherit
+        }
+
+        .dialogactions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 17px
+        }
+
+        .status {
+            font-size: 11px;
+            color: var(--muted);
+            min-height: 16px;
+            margin-top: 9px
+        }
+
+        .error {
+            color: #ffaaaa
+        }
+
+        .login {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px
+        }
+
+        .loginbox {
+            width: min(420px, 100%);
+            background: rgba(17, 28, 46, .96);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 26px
+        }
+
+        .loginbox h1 {
+            font-size: 22px;
+            margin: 7px 0
+        }
+
+        .loginbox p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .loginbox .field input {
+            width: 100%
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                position: static;
+                display: flex;
+                overflow: auto;
+                gap: 4px;
+                padding: 8px
+            }
+
+            .side h3,
+            .side-note {
+                display: none
+            }
+
+            .nav {
+                white-space: nowrap
+            }
+
+            .cols {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .app {
+                padding: 18px 14px 35px
+            }
+
+            .topright {
+                display: none
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .welcome h1 {
+                font-size: 23px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="login" id="loginScreen">
+        <div class="loginbox">
+            <div class="eyebrow">Personal operating system</div>
+            <h1>JAMES <span style="color:var(--blue)">/</span> COMMAND CENTER</h1>
+            <p>Sign in to access your private dashboard. Your tasks and priorities sync through Firebase.</p>
+            <form id="loginForm">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn" id="loginButton" type="submit" style="width:100%">Sign in</button>
+                <div class="status" id="loginStatus" role="status"></div>
+            </form>
+        </div>
+    </section>
+
+    <div class="app hidden" id="dashboard">
+        <header class="top">
+            <div>
+                <div class="eyebrow">Personal operating system</div>
+                <div class="brand">JAMES <span style="color:var(--blue)">/</span> COMMAND CENTER</div>
+                <div class="date" id="today"></div>
+            </div>
+            <div class="topright">
+                <span class="pill" id="syncStatus">● Connecting…</span>
+                <span class="pill">Asia / Amman</span>
+                <button class="btn secondary" id="signOut">Sign out</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="side">
+                <h3>Workspace</h3>
+                <div class="nav active" data-view="overview"><b>⌂</b> Overview</div>
+                <div class="nav" data-view="tasks"><b>☷</b> Tasks</div>
+                <div class="nav" data-view="projects"><b>▦</b> Projects</div>
+                <div class="nav" data-view="week"><b>▤</b> Weekly view</div>
+                <div class="side-note">A clear head starts with a clear plan.<br><br><span style="color:#c4d5e9">James's
+                        rule:</span> do the important thing first.</div>
+            </aside>
+
+            <main class="main">
+                <div class="welcome">
+                    <div>
+                        <h1 id="greeting">Good evening.</h1>
+                        <p>Your day, organised. Your priorities, clear.</p>
+                    </div>
+                    <button class="btn" id="addTask">＋ Add a task</button>
+                </div>
+
+                <section class="stats">
+                    <div class="panel stat"><label>Open tasks</label><strong id="openCount">0</strong><small>Items still
+                            on your list</small></div>
+                    <div class="panel stat"><label>Completed</label><strong id="doneCount">0</strong><small>Checked off
+                            in this workspace</small></div>
+                    <div class="panel stat"><label>Active projects</label><strong>3</strong><small>Projects on your
+                            radar</small></div>
+                    <div class="panel stat"><label>Top priorities</label><strong>03</strong><small>Keep the focus
+                            narrow</small></div>
+                </section>
+
+                <div class="cols">
+                    <div>
+                        <section class="panel" id="prioritiesPanel">
+                            <div class="panelhead">
+                                <h2>Today's priorities</h2><span class="sub">Your top three · auto-saved</span>
+                            </div>
+                            <div class="priority"><span class="num">01</span><input class="priorityInput" data-index="0"
+                                    placeholder="First priority…"></div>
+                            <div class="priority"><span class="num">02</span><input class="priorityInput" data-index="1"
+                                    placeholder="Second priority…"></div>
+                            <div class="priority"><span class="num">03</span><input class="priorityInput" data-index="2"
+                                    placeholder="Third priority…"></div>
+                            <div class="status" id="priorityStatus"></div>
+                        </section>
+
+                        <section class="panel" id="tasksPanel">
+                            <div class="panelhead">
+                                <h2>Task list</h2><span class="sub" id="taskSummary">Loading your tasks…</span>
+                            </div>
+                            <div id="taskList"></div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panelhead">
+                                <h2>Quick actions</h2><span class="sub">Keep things moving</span>
+                            </div>
+                            <div class="quick">
+                                <button id="quickTask">＋ Add a task</button>
+                                <button id="quickProject">▦ View projects</button>
+                                <button id="quickWeek">▤ Weekly overview</button>
+                                <button id="clearDone">✓ Clear completed</button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div>
+                        <section class="panel" id="projectsPanel">
+                            <div class="panelhead">
+                                <h2>Active projects</h2><span class="sub">In progress</span>
+                            </div>
+                            <div class="project">
+                                <div class="projecttop"><span>3D.By.SS</span><span class="tag">Business</span></div>
+                                <p>Products, print jobs, website and growth.</p>
+                                <div class="bar"><span style="width:48%"></span></div>
+                            </div>
+                            <div class="project">
+                                <div class="projecttop"><span>New Year Competition 2027</span><span
+                                        class="tag">Event</span></div>
+                                <p>Games, trophy and live leaderboard.</p>
+                                <div class="bar"><span style="width:62%"></span></div>
+                            </div>
+                            <div class="project">
+                                <div class="projecttop"><span>Coding & websites</span><span class="tag">Build</span>
+                                </div>
+                                <p>Personal tools, experiments and improvements.</p>
+                                <div class="bar"><span style="width:30%"></span></div>
+                            </div>
+                        </section>
+
+                        <section class="panel" id="calendarPanel">
+                            <div class="panelhead">
+                                <h2>Google Calendar</h2><span class="sub">Imported snapshot · Dec 16</span>
+                            </div>
+                            <div id="calendarList"></div>
+                            <p class="sub" style="margin:12px 0 0">This is a snapshot, not a live sync.</p>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panelhead">
+                                <h2>James's note</h2><span class="tag">Daily reminder</span>
+                            </div>
+                            <p style="font-size:13px;line-height:1.65;color:#c4d2e4;margin:0">You don't need to finish
+                                everything today. Make meaningful progress on the right things, then reset and go again
+                                tomorrow.</p>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <span>JAMES COMMAND CENTER · FIREBASE</span>
+                    <span>Tasks and priorities sync across signed-in devices</span>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="dialog">
+            <h3>Add a task</h3>
+            <div class="field"><label for="taskTitle">Task</label><input id="taskTitle" placeholder="What needs doing?">
+            </div>
+            <div class="field"><label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Low</option>
+                </select>
+            </div>
+            <div class="field"><label for="taskDue">Due date (optional)</label><input id="taskDue" type="date"></div>
+            <div class="dialogactions">
+                <button class="btn secondary" id="cancel">Cancel</button>
+                <button class="btn" id="saveTask">Save task</button>
+            </div>
+            <div class="status" id="taskStatus"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import {
+            getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, addDoc, deleteDoc, updateDoc,
+            setDoc, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA8gC0RRPT5MCuZXIL-NgkqLTyflaeamSs",
+            authDomain: "james-command-center.firebaseapp.com",
+            projectId: "james-command-center",
+            storageBucket: "james-command-center.firebasestorage.app",
+            messagingSenderId: "949441166284",
+            appId: "1:949441166284:web:0bc8ae1165f269a2807b69",
+            measurementId: "G-QR71XL5J2C"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const $ = s => document.querySelector(s);
+
+        let currentUser = null;
+        let tasks = [];
+        let unsubscribeTasks = null;
+        let unsubscribeSettings = null;
+        let priorityTimer = null;
+
+        const date = new Date();
+        $('#today').textContent = date.toLocaleDateString('en-US', {
+            weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Amman'
+        });
+
+        const hour = Number(new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Amman'
+        }).format(date));
+
+        $('#greeting').textContent = hour < 12 ? 'Good morning.' : hour < 17 ? 'Good afternoon.' : 'Good evening.';
+
+        function showLogin(message = '', isError = false) {
+            $('#loginStatus').textContent = message;
+            $('#loginStatus').classList.toggle('error', isError);
+        }
+
+        function userCollection(name) {
+            return collection(db, 'users', currentUser.uid, name);
+        }
+
+        function userDoc(name) {
+            return doc(db, 'users', currentUser.uid, name);
+        }
+
+        function setSync(message, isError = false) {
+            $('#syncStatus').textContent = (isError ? '⚠ ' : '● ') + message;
+            $('#syncStatus').style.color = isError ? '#ffaaaa' : '';
+        }
+
+        $('#loginForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const email = $('#email').value.trim();
+            const password = $('#password').value;
+            $('#loginButton').disabled = true;
+            showLogin('Signing in…');
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showLogin('');
+            } catch (err) {
+                showLogin(
+                    err.code === 'auth/invalid-credential'
+                        ? 'Email or password is incorrect.'
+                        : err.message,
+                    true
+                );
+            } finally {
+                $('#loginButton').disabled = false;
+            }
+        });
+
+        $('#signOut').onclick = () => signOut(auth);
+
+        function render() {
+            const list = $('#taskList');
+            list.replaceChildren();
+
+            if (!tasks.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty';
+                empty.textContent = 'Nothing here yet. Add your first task.';
+                list.append(empty);
+            }
+
+            tasks.forEach(t => {
+                const row = document.createElement('div');
+                row.className = 'task' + (t.done ? ' done' : '');
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = !!t.done;
+                cb.setAttribute('aria-label', 'Mark ' + t.title + ' complete');
+
+                cb.onchange = async () => {
+                    try {
+                        await updateDoc(doc(userCollection('tasks'), t.id), {
+                            done: cb.checked, updatedAt: serverTimestamp()
+                        });
+                    } catch (e) {
+                        setSync('Could not update task', true);
+                    }
+                };
+
+                const name = document.createElement('span');
+                name.className = 'taskname';
+                name.textContent = t.title + (t.due ? ' · ' + t.due : '');
+
+                const tag = document.createElement('span');
+                tag.className = 'tag ' + (
+                    t.priority === 'High' ? 'high' :
+                        t.priority === 'Medium' ? 'medium' : ''
+                );
+                tag.textContent = t.priority || 'Medium';
+
+                const del = document.createElement('button');
+                del.textContent = '×';
+                del.title = 'Delete task';
+                del.setAttribute('aria-label', 'Delete ' + t.title);
+
+                del.onclick = async () => {
+                    try {
+                        await deleteDoc(doc(userCollection('tasks'), t.id));
+                    } catch (e) {
+                        setSync('Could not delete task', true);
+                    }
+                };
+
+                row.append(cb, name, tag, del);
+                list.append(row);
+            });
+
+            $('#openCount').textContent = tasks.filter(t => !t.done).length;
+            $('#doneCount').textContent = tasks.filter(t => t.done).length;
+            $('#taskSummary').textContent = tasks.length + ' total';
+        }
+
+        function openModal() {
+            $('#modal').classList.add('show');
+            $('#taskTitle').focus();
+        }
+
+        function closeModal() {
+            $('#modal').classList.remove('show');
+            $('#taskStatus').textContent = '';
+            $('#taskStatus').classList.remove('error');
+        }
+
+        $('#addTask').onclick = openModal;
+        $('#quickTask').onclick = openModal;
+        $('#cancel').onclick = closeModal;
+
+        $('#saveTask').onclick = async () => {
+            const title = $('#taskTitle').value.trim();
+            if (!title) { $('#taskTitle').focus(); return }
+
+            $('#saveTask').disabled = true;
+            $('#taskStatus').textContent = 'Saving…';
+
+            try {
+                await addDoc(userCollection('tasks'), {
+                    title,
+                    priority: $('#taskPriority').value,
+                    due: $('#taskDue').value,
+                    done: false,
+                    createdAt: serverTimestamp()
+                });
+
+                $('#taskTitle').value = '';
+                $('#taskDue').value = '';
+                closeModal();
+            } catch (e) {
+                $('#taskStatus').textContent = 'Could not save: ' + e.message;
+                $('#taskStatus').classList.add('error');
+            } finally {
+                $('#saveTask').disabled = false;
+            }
+        };
+
+        $('#clearDone').onclick = async () => {
+            const completed = tasks.filter(t => t.done);
+            try {
+                await Promise.all(
+                    completed.map(t => deleteDoc(doc(userCollection('tasks'), t.id)))
+                );
+            } catch (e) {
+                setSync('Could not clear completed tasks', true);
+            }
+        };
+
+        $('#quickProject').onclick = () => {
+            $('#projectsPanel').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        $('#quickWeek').onclick = () => {
+            $('.nav[data-view="week"]').click();
+        };
+
+        document.querySelectorAll('.nav').forEach(n => {
+            n.onclick = () => {
+                document.querySelectorAll('.nav').forEach(x => x.classList.remove('active'));
+                n.classList.add('active');
+
+                const v = n.dataset.view;
+                const target =
+                    v === 'tasks' ? $('#tasksPanel') :
+                        v === 'projects' ? $('#projectsPanel') :
+                            v === 'week' ? $('#calendarPanel') :
+                                $('.welcome');
+
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+        });
+
+        const calendarEvents = [
+            { date: "Thu, Dec 17", time: "9:30 AM – 11:30 AM", title: "Deen exam", detail: "Mashrek International School", description: "Surah Luqman 16–19 · صلة الرحم · قصر الصلاة · حق التعلم · الصحة في الإسلام" },
+            { date: "Fri, Dec 18", time: "All day", title: "Last Day Before Break", detail: "" },
+            { date: "Fri, Dec 18", time: "5:00 PM – 8:30 PM", title: "Lunch at teta amal", detail: "" },
+            { date: "Sat, Dec 19", time: "7:00 PM – 8:00 PM", title: "Gym", detail: "" },
+            { date: "Mon, Dec 21", time: "7:00 PM – 8:00 PM", title: "Gym", detail: "" },
+            { date: "Wed, Dec 23", time: "7:00 PM – 8:00 PM", title: "Gym", detail: "" }
+        ];
+
+        calendarEvents.forEach(e => {
+            const item = document.createElement('div');
+            item.className = 'task';
+            item.style.alignItems = 'flex-start';
+
+            const dateLabel = document.createElement('span');
+            dateLabel.className = 'tag';
+            dateLabel.textContent = e.date;
+
+            const content = document.createElement('div');
+            content.style.flex = '1';
+
+            const title = document.createElement('div');
+            title.style.fontWeight = '650';
+            title.textContent = e.title;
+
+            const meta = document.createElement('div');
+            meta.className = 'sub';
+            meta.style.marginTop = '4px';
+            meta.textContent = [e.time, e.detail].filter(Boolean).join(' · ');
+
+            content.append(title, meta);
+
+            if (e.description) {
+                const extra = document.createElement('div');
+                extra.className = 'sub';
+                extra.style.marginTop = '5px';
+                extra.textContent = e.description;
+                content.append(extra);
+            }
+
+            item.append(dateLabel, content);
+            $('#calendarList').append(item);
+        });
+
+        function listenForUserData(user) {
+            currentUser = user;
+
+            if (unsubscribeTasks) unsubscribeTasks();
+            if (unsubscribeSettings) unsubscribeSettings();
+
+            setSync('Syncing…');
+
+            unsubscribeTasks = onSnapshot(
+                userCollection('tasks'),
+                snapshot => {
+                    tasks = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    render();
+                    setSync('Synced');
+                },
+                err => setSync('Task sync error: ' + err.message, true)
+            );
+
+            unsubscribeSettings = onSnapshot(
+                userDoc('settings'),
+                snapshot => {
+                    const values = snapshot.exists()
+                        ? snapshot.data().priorities || []
+                        : [];
+
+                    document.querySelectorAll('.priorityInput').forEach((input, i) => {
+                        if (document.activeElement !== input) {
+                            input.value = values[i] || '';
+                        }
+                    });
+                },
+                err => {
+                    $('#priorityStatus').textContent = 'Could not load priorities: ' + err.message;
+                }
+            );
+        }
+
+        document.querySelectorAll('.priorityInput').forEach(input => {
+            input.addEventListener('input', () => {
+                $('#priorityStatus').textContent = 'Saving…';
+                clearTimeout(priorityTimer);
+
+                priorityTimer = setTimeout(async () => {
+                    const values = [
+                        ...document.querySelectorAll('.priorityInput')
+                    ].map(x => x.value);
+
+                    try {
+                        await setDoc(userDoc('settings'), {
+                            priorities: values,
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+
+                        $('#priorityStatus').textContent = 'Saved to Firebase';
+                    } catch (e) {
+                        $('#priorityStatus').textContent = 'Could not save priorities: ' + e.message;
+                        $('#priorityStatus').classList.add('error');
+                    }
+                }, 600);
+            });
+        });
+
+        onAuthStateChanged(auth, user => {
+            if (user) {
+                $('#loginScreen').classList.add('hidden');
+                $('#dashboard').classList.remove('hidden');
+                listenForUserData(user);
+            } else {
+                currentUser = null;
+
+                if (unsubscribeTasks) unsubscribeTasks();
+                if (unsubscribeSettings) unsubscribeSettings();
+
+                tasks = [];
+                $('#dashboard').classList.add('hidden');
+                $('#loginScreen').classList.remove('hidden');
+                showLogin();
+            }
+        });
+    </script>
+</body>
+
+</html>
